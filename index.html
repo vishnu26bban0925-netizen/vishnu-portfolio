@@ -77,5 +77,183 @@ footer{text-align:center;padding:25px;background:#10243d;color:#c5d1df}
 © 2026 Vishnu Sharma | Personal Portfolio
 </footer>
 
+<!-- Vishnu Portfolio Chatbot -->
+<style>
+#vishnu-chat-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #168bd0;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 14px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  z-index: 9999;
+}
+
+#vishnu-chat {
+  display: none;
+  position: fixed;
+  bottom: 85px;
+  right: 15px;
+  width: min(340px, calc(100vw - 30px));
+  height: 420px;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 14px;
+  overflow: hidden;
+  z-index: 9999;
+  box-shadow: 0 4px 20px #0003;
+  color: #222;
+  font-family: Arial, sans-serif;
+}
+
+#vishnu-chat-header {
+  background: #10243d;
+  color: white;
+  padding: 16px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+}
+
+#vishnu-chat-messages {
+  height: 290px;
+  overflow-y: auto;
+  padding: 12px;
+  font-size: 14px;
+}
+
+.vishnu-message {
+  background: #eaf3fa;
+  padding: 10px;
+  border-radius: 10px;
+  margin: 8px 0;
+  line-height: 1.5;
+}
+
+.vishnu-user {
+  background: #d5efff;
+  text-align: right;
+}
+
+#vishnu-chat-form {
+  display: flex;
+  padding: 8px;
+  gap: 5px;
+  border-top: 1px solid #ddd;
+}
+
+#vishnu-chat-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+#vishnu-chat-form button {
+  background: #168bd0;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+}
+</style>
+
+<button id="vishnu-chat-button">💬 Chat with Vishnu</button>
+
+<div id="vishnu-chat">
+  <div id="vishnu-chat-header">
+    Vishnu's Assistant
+    <span id="vishnu-chat-close" style="cursor:pointer">✕</span>
+  </div>
+
+  <div id="vishnu-chat-messages">
+    <div class="vishnu-message">
+      Hello! Welcome to Vishnu's Portfolio.
+      Ask me about his skills, projects or education!
+    </div>
+  </div>
+
+  <form id="vishnu-chat-form">
+    <input id="vishnu-chat-input"
+      type="text"
+      placeholder="Type your question..."
+      required>
+    <button type="submit">Send</button>
+  </form>
+</div>
+
+<script>
+const chatButton = document.getElementById("vishnu-chat-button");
+const chatBox = document.getElementById("vishnu-chat");
+const closeButton = document.getElementById("vishnu-chat-close");
+const chatForm = document.getElementById("vishnu-chat-form");
+const chatInput = document.getElementById("vishnu-chat-input");
+const messages = document.getElementById("vishnu-chat-messages");
+
+chatButton.onclick = () => {
+  chatBox.style.display = "block";
+};
+
+closeButton.onclick = () => {
+  chatBox.style.display = "none";
+};
+
+function getAnswer(question) {
+  const q = question.toLowerCase();
+
+  if (q.includes("skill")) {
+    return "Vishnu is interested in business management, entrepreneurship, digital technology and artificial intelligence.";
+  }
+
+  if (q.includes("project")) {
+    return "Vishnu has worked on Digital and AI Literacy and his Personal Portfolio Website.";
+  }
+
+  if (q.includes("contact")) {
+    return "You can contact Vishnu through the Contact section of this portfolio.";
+  }
+
+  if (q.includes("challenge")) {
+    return "Building and deploying this portfolio helped Vishnu learn website development and digital tools.";
+  }
+
+  if (q.includes("tool") || q.includes("platform")) {
+    return "Vishnu used HTML, CSS, GitHub and Vercel to create and publish his portfolio.";
+  }
+
+  if (q.includes("education") || q.includes("study")) {
+    return "Vishnu is a BBA student at JECRC University, Jaipur.";
+  }
+
+  return "Sorry, I can answer questions about Vishnu's skills, projects, contact, challenges and tools. Please try one of these topics.";
+}
+
+function addMessage(text, isUser) {
+  const div = document.createElement("div");
+  div.className = "vishnu-message" +
+    (isUser ? " vishnu-user" : "");
+  div.textContent = text;
+  messages.appendChild(div);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+chatForm.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const question = chatInput.value.trim();
+  if (!question) return;
+
+  addMessage(question, true);
+  chatInput.value = "";
+
+  addMessage(getAnswer(question), false);
+});
+</script>
+
 </body>
 </html>
